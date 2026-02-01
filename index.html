@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Valentine?</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    margin: 0;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #ffe6eb;
+    font-family: Arial, sans-serif;
+    touch-action: none;
+}
+
+.box {
+    text-align: center;
+    z-index: 2;
+    max-width: 400px;
+    padding: 20px;
+}
+
+h1 {
+    color: #e6005c;
+    font-size: 1.8rem;
+    margin-bottom: 30px;
+}
+
+.buttons {
+    position: relative;
+    height: 120px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+button {
+    padding: 12px 22px;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+#yes {
+    background-color: #ff4d79;
+    color: white;
+}
+
+#no {
+    background-color: #999;
+    color: white;
+    position: relative;
+}
+
+#result {
+    display: none;
+    margin-top: 25px;
+}
+
+#result h2 {
+    color: #e6005c;
+    margin-bottom: 15px;
+}
+
+img {
+    width: 220px;
+    max-width: 80vw;
+    border-radius: 12px;
+}
+
+/* Floating hearts */
+.heart {
+    position: fixed;
+    bottom: -20px;
+    font-size: 20px;
+    color: #ff4d79;
+    animation: floatUp linear forwards;
+    z-index: 1;
+    pointer-events: none;
+}
+
+@keyframes floatUp {
+    from {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(-110vh) scale(1.5);
+        opacity: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 1.5rem;
+    }
+    button {
+        font-size: 16px;
+        padding: 10px 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <h1>Will you be my Valentine, Azaa? ❤️</h1>
+
+    <div class="buttons">
+        <button id="yes">Yes</button>
+        <button id="no">No</button>
+    </div>
+
+    <div id="result">
+        <h2>Yay Azaa!! 💕</h2>
+        <img src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif" alt="Valentine Gif">
+    </div>
+</div>
+
+<script>
+const noButton = document.getElementById("no");
+const yesButton = document.getElementById("yes");
+const result = document.getElementById("result");
+
+function moveNoButton() {
+    noButton.style.position = "absolute";
+
+    const padding = 10;
+    const maxX = window.innerWidth - noButton.offsetWidth - padding;
+    const maxY = window.innerHeight - noButton.offsetHeight - padding;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    noButton.style.left = x + "px";
+    noButton.style.top = y + "px";
+}
+
+noButton.addEventListener("mouseover", moveNoButton);
+noButton.addEventListener("touchstart", (e) => {
+    e.preventDefault();
+    moveNoButton();
+});
+
+yesButton.addEventListener("click", () => {
+    result.style.display = "block";
+    yesButton.style.display = "none";
+    noButton.style.display = "none";
+    startHearts();
+});
+
+// Floating hearts generator
+function startHearts() {
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (3 + Math.random() * 2) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 5000);
+    }, 300);
+}
+</script>
+
+</body>
+</html>
